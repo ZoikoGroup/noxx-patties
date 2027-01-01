@@ -4,6 +4,7 @@ import {
   DM_Sans,
   Space_Grotesk,
   Bebas_Neue,
+  Gabarito,
 } from "next/font/google";
 import "./globals.css";
 
@@ -31,6 +32,11 @@ const bebas = Bebas_Neue({
   variable: "--font-bebas",
 });
 
+const gabarito = Gabarito({
+  subsets: ["latin"],
+  variable: "--font-gabarito",
+});
+
 export const metadata: Metadata = {
   title: "Noxx Patties",
   description: "Noxx Patties",
@@ -44,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${dmSans.variable} ${spaceGrotesk.variable} ${bebas.variable}`}
+      className={`${poppins.variable} ${dmSans.variable} ${spaceGrotesk.variable} ${bebas.variable} ${gabarito.variable}`}
     >
       <body>{children}</body>
     </html>

@@ -1,72 +1,52 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
 
 export default function NewsletterCTA() {
   return (
-    <section className="w-full bg-[#FDFAF6]">
-      <div className="mx-auto max-w-[1440px]">
+    <section className="grid w-full bg-[#FDB013] text-[#0E0D0B] lg:grid-cols-2">
+      <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:min-h-[384px] lg:px-[50px]">
+        <h2 className="text-[clamp(36px,9vw,66px)] font-bold uppercase leading-[1.02] lg:text-[clamp(40px,4.3vw,66px)]">
+          Join the
+          <br />
+          flavor movement.
+        </h2>
+        <p className="mt-3 text-lg lg:text-2xl">
+          New flavors, exclusive offers and news from Noxx Patties.
+        </p>
 
-        <div className="flex flex-col overflow-hidden bg-[#E8920A] lg:h-[501px] lg:flex-row">
+        {/* TODO: connect to the newsletter provider; nothing is submitted yet. */}
+        <div className="mt-6 flex max-w-[657px] flex-col gap-3.5 sm:flex-row">
+          <input
+            type="email"
+            aria-label="Email address"
+            autoComplete="email"
+            placeholder="Your email address"
+            className="h-[60px] w-full min-w-0 rounded-full bg-[#FFFDF6] px-6 text-lg placeholder:text-[#6B665E] sm:flex-1 xl:px-8 xl:text-2xl"
+          />
+          <button
+            type="button"
+            className="h-[62px] shrink-0 rounded-full bg-[#DD1119] px-7 text-lg text-white transition-colors hover:bg-[#B90811] xl:px-11 xl:text-2xl"
+          >
+            Join Now
+          </button>
+        </div>
 
-          {/* Left Content */}
-          <div className="flex w-full flex-col justify-center px-6 py-12 lg:w-[656px] lg:px-[92px]">
+        <p className="mt-3 text-base lg:text-xl">
+          <Link href="/privacy" className="hover:underline">
+            Privacy Policy
+          </Link>{" "}
+          • Unsubscribe anytime
+        </p>
+      </div>
 
-            {/* Heading */}
-            <h2 className="font-['Bebas_Neue'] text-[30px] lg:text-[56px] leading-tight lg:leading-[64.6px] text-white lg:text-7xl">
-              JOIN THE
-              <br />
-              FLAVOR
-              <br />
-              MOVEMENT.
-            </h2>
-
-            {/* Description */}
-            <p className="mt-4 w-[440px] max-w-full  font-['DM_Sans'] text-base leading-6 text-white/80">
-              Get early access to new products, first-order discount,
-              and exclusive offers from the Noxx Patties community.
-            </p>
-
-            {/* Email Form */}
-            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-                              {/* Email Input */}
-              <div className="relative h-12 w-full max-w-[320px] overflow-hidden rounded-full border-2 border-white/40 bg-white/25">
-
-                <input
-                  type="email"
-                  placeholder="Your email address"
-                  className="h-full w-full bg-transparent px-6 text-base text-white placeholder:text-white/60 focus:outline-none font-['DM_Sans']"
-                />
-
-              </div>
-
-              {/* Join Button */}
-              <button className="flex h-12 w-[132px] items-center justify-center rounded-full bg-white transition-all duration-300 hover:scale-105">
-
-                <span className="font-['Space_Grotesk'] text-base font-bold text-[#E8920A]">
-                  Join Now
-                </span>
-
-              </button>
-
-            </div>
-
-          </div>
-
-          {/* Right Image */}
-          <div className="relative h-[320px] w-full lg:h-full lg:w-[784px]">
-
-            <Image
-              src="/home/newsletter-image.png"
-              alt="Newsletter"
-              fill
-              priority
-              className="object-cover"
-            />
-
-          </div>
-                  </div>
-
+      <div className="relative min-h-[260px] sm:min-h-[384px]">
+        <Image
+          src="/home/hands-pulling-patty.webp"
+          alt="Two hands pulling apart a golden beef patty"
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover"
+        />
       </div>
     </section>
   );
